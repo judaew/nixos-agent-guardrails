@@ -9,6 +9,8 @@
 [![Agents](https://img.shields.io/badge/agents-OpenCode%20%7C%20Claude%20Code%20%7C%20Cursor-2f855a?style=flat-square)](#install)
 [![License](https://img.shields.io/badge/license-MIT-2563eb?style=flat-square)](LICENSE)
 
+<img src="https://github.com/user-attachments/assets/ee1ac380-80c9-43c3-8a03-c1882e93c238" alt="nixos-agent-guardrails mascot" width="760">
+
 </div>
 
 Agents bring mutable-distro habits to a declarative system. Without guardrails they try `apt`, `brew`, `npm install -g`, or `nix-env -i`; walk `/nix/store` with `find` and burn thousands of tokens; forget to `git add` a new `.nix` file and loop on `file not found`; or run `sudo nixos-rebuild switch` without asking and leave `flake.lock` owned by root.
