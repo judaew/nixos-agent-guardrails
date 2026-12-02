@@ -1,4 +1,15 @@
+<div align="center">
+
 # nixos-agent-guardrails
+
+**Runtime guardrails and progressive-disclosure skill for AI coding agents working in NixOS and Nix environments.**
+
+[![NixOS](https://img.shields.io/badge/NixOS-flakes%20%7C%20classic-5277C3?style=flat-square&logo=nixos&logoColor=white)](https://nixos.org/)
+[![Format](https://img.shields.io/badge/format-Agent%20Skills%20%7C%20AGENTS.md-111827?style=flat-square)](https://github.com)
+[![Agents](https://img.shields.io/badge/agents-OpenCode%20%7C%20Claude%20Code%20%7C%20Cursor-2f855a?style=flat-square)](#install)
+[![License](https://img.shields.io/badge/license-MIT-2563eb?style=flat-square)](LICENSE)
+
+</div>
 
 Agents bring mutable-distro habits to a declarative system. Without guardrails they try `apt`, `brew`, `npm install -g`, or `nix-env -i`; walk `/nix/store` with `find` and burn thousands of tokens; forget to `git add` a new `.nix` file and loop on `file not found`; or run `sudo nixos-rebuild switch` without asking and leave `flake.lock` owned by root.
 
