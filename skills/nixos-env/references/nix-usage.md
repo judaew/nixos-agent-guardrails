@@ -4,7 +4,7 @@
 
 ```sh
 nix develop -c <command>
-nix develop .#<name> -c <command>
+nix develop ".#<name>" -c <command>
 nix-shell --run '<command>'
 nix shell <installable> -c <command>
 ```
@@ -17,9 +17,25 @@ nix shell <installable> -c <command>
 
 - `nix run ... -- <args>`: everything after `--` goes to the application.
 - `nix build ... --no-link --print-out-paths`: print the store path without leaving `result`; add `-L` for build logs.
-- `nix build .#<package>` builds the Nix package, not the project's own build command.
+- `nix build ".#<package>"` builds the Nix package, not the project's own build command.
 - `nix flake check`: evaluates and builds checks; `--no-build` evaluates only.
-- `nix fmt`: uses `formatter.<system>`; `nix fmt -- --check .` forwards flags.
+- `nix fmt`: uses `formatter.<system>`; `nix fmt -- <flag>` forwards `<flag>`.
+- `nix fmt -- --check .` checks read-only only when active formatter accepts `--check`; `nixfmt` does, `nixfmt-tree` does not.
+- `nixfmt-tree` / `treefmt` `--fail-on-change` checks after formatting in place; check read-only in a disposable checkout.
+- Raw `nixfmt FILE` formats in place; `nixfmt -c FILE` checks read-only.
+
+## Evaluate one value
+
+```sh
+nix eval ".#nixosConfigurations.moonstone.config.programs.gnupg.agent.pinentryPackage" --no-write-lock-file
+nix eval "nixpkgs#hello.name"
+nix eval --expr '""'
+```
+
+- `nix eval` takes `installable`, `--expr`, or `--file`; bare `nix eval` targets current flake default package, not an empty expression.
+- No `""` placeholder. `nix eval ""` is empty `installable`; `nix eval --expr '""'` evaluates empty string.
+- `nix eval` prints evaluated value; derivation output doesn't mean package built. Use `nix build` or `nix flake check`.
+- Keep stderr/status. Do not append `2>/dev/null`, `|| true`, `;`, or incomplete `nix eval`. Chain `&&`, separate calls, or run independent checks separately; `;` runs next command on failure.
 
 ## Flake lock and inputs
 

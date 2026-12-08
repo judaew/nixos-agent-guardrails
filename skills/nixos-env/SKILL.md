@@ -50,7 +50,7 @@ Do not run `find /nix/store`, walk `/nix`, or probe dozens of binaries.
 - Do not run `nix flake update`, edit `flake.lock`, or change inputs unless the user asks.
 - Flakes only see Git-tracked files. Stage new files with `git add`; do not commit unless asked.
 - System changes (`nixos-rebuild`, `/etc/nixos`, home-manager, profiles, garbage collection) require an explicit request. Confirm the host and command first; never rebuild just to make a missing command appear.
-- Bare `--flake` is valid: it uses the current directory and current hostname. Run it from the flake root; use `.#<host>` when the hostname may not match.
+- Bare `--flake` is valid: it uses the current directory and current hostname. Run it from the flake root; use `".#<host>"` when the hostname may not match.
 - Do not disable the sandbox, fake a hash, or bypass a license check.
 
 ## References
@@ -59,7 +59,7 @@ Read only the row that matches the current task; do not load references preempti
 
 | File | Read only when |
 | -- | -- |
-| [nix-usage.md](references/nix-usage.md) | About to pass flags/pipes to `nix develop`/`shell`/`run`/`build`, run `nix flake check` or `nix fmt`, or debug flake lock/Git visibility. |
+| [nix-usage.md](references/nix-usage.md) | About to pass flags/pipes to `nix develop`/`shell`/`run`/`build`, run `nix eval`, `nix flake check`, or `nix fmt`, or debug flake lock/Git visibility. |
 | [tools-and-dependencies.md](references/tools-and-dependencies.md) | A command is missing, or a package/dependency must be added or changed.  |
 | [system-changes.md](references/system-changes.md) | The user explicitly asks to change OS configuration, services, users, firewall, boot, home-manager, or to rebuild or roll back.  |
 | [troubleshooting.md](references/troubleshooting.md) | A Nix command failed and the cause is not obvious.  |
