@@ -18,26 +18,27 @@ If the request is ambiguous, ask. Never rebuild to make a missing command appear
 | `nixos-rebuild switch --flake ".#moonstone"` | current directory | `moonstone` |
 | `nixos-rebuild switch --flake "/path/to/configuration#moonstone"` | explicit path | `moonstone` |
 
-- On current NixOS (`nixos-rebuild-ng`), bare `--flake` resolves to `.`. Run it from the flake root; `sudo` preserves the working directory, but `sudo -i` and an explicit `cd` do not.
+- On current NixOS (`nixos-rebuild-ng`), bare `--flake` resolves to `.`. Run it from the flake root.
 - The host attribute defaults to the current hostname and must exist under `nixosConfigurations`. Check `hostname` and `nix flake show`; use `".#<host>"` if they do not match.
 
 ## Safe sequence
 
 ```sh
-sudo nixos-rebuild build --flake
-sudo nixos-rebuild test --flake
-sudo nixos-rebuild switch --flake
+nixos-rebuild build --flake ".#<host>"
+nixos-rebuild test --flake ".#<host>" -S
+nixos-rebuild switch --flake ".#<host>" -S
 ```
 
 - Add an explicit attribute when needed: `--flake ".#<host>"`.
+- `build` needs no elevation; `test` and `switch` take `-S` so only activation commands run elevated after an explicit password prompt.
 - Run only the step the user asked for; do not chain `build`, `test`, and `switch` automatically.
+- Keep `flake.lock` owned by the user: never prefix the rebuild with `sudo`; use `--no-write-lock-file` for read-only checks.
 - Home-manager changes are separate: `home-manager switch --flake ".#<user>@<host>"`. Treat them as system changes.
-- If the lock file is incomplete, a root rebuild can create or rewrite it with root ownership. Keep `flake.lock` owned by the user; use `--no-write-lock-file` for read-only checks.
 
 ## Rollback
 
 ```sh
-sudo nixos-rebuild --rollback switch
+nixos-rebuild switch --rollback -S
 nixos-rebuild list-generations
 ```
 
